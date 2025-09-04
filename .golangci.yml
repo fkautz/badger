@@ -1,0 +1,22 @@
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - gosimple
+    - ineffassign
+    - unused
+    - gofmt
+    - goimports
+    - misspell
+    - revive
+
+issues:
+  exclude-rules:
+    - linters: [revive]
+      text: "exported function.*should have comment"  # keep comments optional
+    - linters: [revive]
+      text: "var-naming"  # allow short test vars
+
